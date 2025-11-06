@@ -1,0 +1,39 @@
+# Development Auto-Updater Configuration
+# Used for testing update functionality in development environment
+
+provider: generic
+url: http://localhost:3000/updates
+channel: latest
+updaterCacheDirName: inventory-manager-pro-updater
+
+# Development settings
+publishAutoUpdate: false
+requestHeaders:
+  Cache-Control: "no-cache"
+
+# Update check configuration  
+checkForUpdatesOnStart: true
+autoDownload: false
+autoInstallOnAppQuit: false
+
+# Logging
+logger: console
+
+# Development server endpoints
+endpoints:
+  releases: "/releases"
+  latest: "/latest"
+  download: "/download"
+
+# Mock update server configuration
+mockServer:
+  enabled: true
+  port: 3000
+  responses:
+    hasUpdate: true
+    version: "1.2.0"
+    changelog: [
+      "Development test update",
+      "Mock changelog entry",
+      "Testing update functionality"
+    ]

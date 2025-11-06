@@ -1,0 +1,149 @@
+{
+  "name": "inventory-manager-pro",
+  "version": "1.1.0",
+  "description": "Professional Facebook automation and social media management tool",
+  "type": "module",
+  "main": "src/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dev": "node src/test/dev-workflow.js",
+    "install-browser": "npx playwright install chromium",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "test:unit": "jest src/utils/__tests__",
+    "test:legacy": "node src/test/automated-test.js",
+    "test:browser": "node src/test/browser-test.js",
+    "test:login": "node src/test/login-validation.js",
+    "test:electron": "node src/test/electron-launch-test.js",
+    "test:db": "node src/test/electron-db-test.js",
+    "test:build": "node src/test/build-validation.js",
+    "test:antidetection": "node src/test/anti-detection-test.js",
+    "build": "electron-builder",
+    "build:portable": "electron-builder --portable",
+    "build:nsis": "electron-builder --nsis",
+    "build:all": "electron-builder --win --x64 --ia32",
+    "build:prod": "npm run build:all",
+    "dist": "npm run build:prod",
+    "pack": "electron-builder --dir",
+    "postinstall": "npm run install-browser"
+  },
+  "keywords": [
+    "facebook",
+    "automation",
+    "electron",
+    "social-media",
+    "scheduler"
+  ],
+  "author": {
+    "name": "Raghu Kumawat",
+    "email": "support@inventorymanager.pro"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "2captcha": "^3.0.0",
+    "better-sqlite3": "^9.0.0",
+    "crypto": "^1.0.1",
+    "electron": "^27.0.0",
+    "ffmpeg-static": "^5.2.0",
+    "ffprobe-static": "^3.1.0",
+    "fluent-ffmpeg": "^2.1.2",
+    "fs-extra": "^11.1.1",
+    "joi": "^17.11.0",
+    "node-cache": "^5.1.2",
+    "node-cron": "^3.0.3",
+    "otplib": "^12.0.1",
+    "p-queue": "^8.0.1",
+    "path": "^0.12.7",
+    "playwright": "^1.40.0",
+    "playwright-extra": "^4.3.6",
+    "puppeteer-extra-plugin-stealth": "^2.11.2",
+    "uuid": "^9.0.1",
+    "winston": "^3.11.0",
+    "csv-parser": "^3.0.0",
+    "csv-writer": "^1.6.0"
+  },
+  "devDependencies": {
+    "electron-builder": "^24.6.4",
+    "electron-rebuild": "^3.2.9",
+    "electron-updater": "^6.1.7",
+    "electron-log": "^5.0.1",
+    "winston-daily-rotate-file": "^4.7.1",
+    "jsonwebtoken": "^9.0.2",
+    "node-machine-id": "^1.1.12",
+    "archiver": "^6.0.1",
+    "jest": "^29.7.0"
+  },
+  "build": {
+    "appId": "com.raghukumawat.inventorymanagerpro",
+    "productName": "Inventory Manager Pro",
+    "copyright": "Copyright © 2024 Raghu Kumawat",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json",
+      "node_modules/**/*",
+      "!node_modules/.cache",
+      "!**/*.{iml,o,hprof,orig,pyc,pyo,rbc,swp,csproj,sln,xproj}",
+      "!.editorconfig",
+      "!**/._*",
+      "!**/{.DS_Store,.git,.hg,.svn,CVS,RCS,SCCS,.gitignore,.gitattributes}",
+      "!**/{__pycache__,thumbs.db,.flowconfig,.idea,.vs,.nyc_output}",
+      "!**/{appveyor.yml,.travis.yml,circle.yml}",
+      "!**/{npm-debug.log,yarn.lock,.yarn-integrity,.yarn-metadata.json}"
+    ],
+    "extraResources": [
+      {
+        "from": "assets/",
+        "to": "assets/",
+        "filter": ["**/*"]
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64", "ia32"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64", "ia32"]
+        }
+      ],
+      "icon": "assets/icon.ico",
+      "publisherName": "Raghu Kumawat",
+      "verifyUpdateCodeSignature": false,
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "installerHeaderIcon": "assets/icon.ico",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Inventory Manager Pro",
+      "include": "build/installer.nsh",
+      "script": "build/installer.nsh"
+    },
+    "portable": {
+      "artifactName": "${productName}-${version}-portable.${ext}"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "raghukumawat",
+      "repo": "inventory-manager-pro"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/raghukumawat/inventory-manager-pro.git"
+  },
+  "homepage": "https://inventorymanager.pro"
+}

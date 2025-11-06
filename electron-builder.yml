@@ -1,0 +1,104 @@
+# Electron Builder Configuration for Inventory Manager Pro
+# Advanced build configuration with comprehensive Windows support
+
+appId: com.raghukumawat.inventorymanagerpro
+productName: Inventory Manager Pro
+copyright: Copyright © 2024 Raghu Kumawat
+
+directories:
+  output: dist
+  buildResources: build
+
+files:
+  - src/**/*
+  - assets/**/*
+  - main.cjs
+  - package.json
+  - node_modules/**/*
+  - "!node_modules/.cache"
+  - "!**/*.{iml,o,hprof,orig,pyc,pyo,rbc,swp,csproj,sln,xproj}"
+  - "!.editorconfig"
+  - "!**/._*"
+  - "!**/{.DS_Store,.git,.hg,.svn,CVS,RCS,SCCS,.gitignore,.gitattributes}"
+  - "!**/{__pycache__,thumbs.db,.flowconfig,.idea,.vs,.nyc_output}"
+  - "!**/{appveyor.yml,.travis.yml,circle.yml}"
+  - "!**/{npm-debug.log,yarn.lock,.yarn-integrity,.yarn-metadata.json}"
+  - "!src/test/**/*"
+  - "!**/*.test.js"
+  - "!**/*.spec.js"
+
+extraResources:
+  - from: assets/
+    to: assets/
+    filter:
+      - "**/*"
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+        - ia32
+    - target: portable
+      arch:
+        - x64
+        - ia32
+  icon: assets/icon.ico
+  publisherName: Raghu Kumawat
+  verifyUpdateCodeSignature: false
+  requestedExecutionLevel: asInvoker
+  artifactName: ${productName}-${version}-${arch}.${ext}
+
+nsis:
+  oneClick: false
+  allowElevation: true
+  allowToChangeInstallationDirectory: true
+  installerIcon: assets/icon.ico
+  uninstallerIcon: assets/icon.ico
+  installerHeaderIcon: assets/icon.ico
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Inventory Manager Pro
+  menuCategory: Social Media Tools
+  runAfterFinish: true
+  artifactName: ${productName}-${version}-Setup.${ext}
+  deleteAppDataOnUninstall: false
+  displayLanguageSelector: false
+  installerLanguages:
+    - en_US
+  language: 1033
+  include: build/installer.nsh
+  script: build/installer.nsh
+  guid: 12345678-1234-1234-1234-123456789012
+
+portable:
+  artifactName: ${productName}-${version}-portable.${ext}
+  requestExecutionLevel: asInvoker
+
+publish:
+  provider: github
+  owner: raghukumawat
+  repo: inventory-manager-pro
+  releaseType: release
+
+# Code signing configuration (optional)
+# Uncomment and configure if you have a code signing certificate
+# cscLink: path/to/certificate.p12
+# cscKeyPassword: ${CSC_KEY_PASSWORD}
+
+# Auto-updater configuration
+electronUpdaterCompatibility: ">=4.0.0"
+
+# Compression settings
+compression: maximum
+
+# Build metadata
+buildVersion: ${env.BUILD_NUMBER}
+buildDependenciesFromSource: false
+
+# Security settings
+nodeGypRebuild: false
+npmRebuild: false
+
+# Performance settings
+nativeRebuilder: sequential

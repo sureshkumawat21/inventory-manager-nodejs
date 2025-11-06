@@ -1,0 +1,213 @@
+{
+  "name": "Inventory Manager Pro",
+  "version": "1.1.0",
+  "description": "Professional Facebook automation and social media management tool",
+  "author": {
+    "name": "Raghu Kumawat",
+    "email": "support@inventorymanager.pro",
+    "url": "https://inventorymanager.pro"
+  },
+  "build": {
+    "appId": "com.raghukumawat.inventorymanagerpro",
+    "productName": "Inventory Manager Pro",
+    "copyright": "Copyright © 2024 Raghu Kumawat",
+    "buildVersion": "${env.BUILD_NUMBER}",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "main.cjs",
+      "package.json",
+      "node_modules/**/*",
+      "!node_modules/.cache",
+      "!**/*.{iml,o,hprof,orig,pyc,pyo,rbc,swp,csproj,sln,xproj}",
+      "!.editorconfig",
+      "!**/._*",
+      "!**/{.DS_Store,.git,.hg,.svn,CVS,RCS,SCCS,.gitignore,.gitattributes}",
+      "!**/{__pycache__,thumbs.db,.flowconfig,.idea,.vs,.nyc_output}",
+      "!**/{appveyor.yml,.travis.yml,circle.yml}",
+      "!**/{npm-debug.log,yarn.lock,.yarn-integrity,.yarn-metadata.json}",
+      "!src/test/**/*",
+      "!**/*.test.js",
+      "!**/*.spec.js"
+    ],
+    "extraResources": [
+      {
+        "from": "assets/",
+        "to": "assets/",
+        "filter": ["**/*"]
+      },
+      {
+        "from": "LICENSE",
+        "to": "LICENSE"
+      },
+      {
+        "from": "README.txt",
+        "to": "README.txt"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64", "ia32"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64", "ia32"]
+        }
+      ],
+      "icon": "assets/icon.ico",
+      "publisherName": "Raghu Kumawat",
+      "verifyUpdateCodeSignature": false,
+      "requestedExecutionLevel": "asInvoker",
+      "artifactName": "${productName}-${version}-${arch}.${ext}",
+      "fileAssociations": [
+        {
+          "ext": "improject",
+          "name": "Inventory Manager Project",
+          "description": "Inventory Manager Pro Project File",
+          "icon": "assets/icon.ico"
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "installerHeaderIcon": "assets/icon.ico",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Inventory Manager Pro",
+      "menuCategory": "Social Media Tools",
+      "runAfterFinish": true,
+      "artifactName": "${productName}-${version}-Setup.${ext}",
+      "deleteAppDataOnUninstall": false,
+      "displayLanguageSelector": false,
+      "installerLanguages": ["en_US"],
+      "language": 1033,
+      "include": "build/installer.nsh",
+      "script": "build/installer.nsh",
+      "guid": "12345678-1234-1234-1234-123456789012",
+      "warningsAsErrors": false,
+      "unicode": true
+    },
+    "portable": {
+      "artifactName": "${productName}-${version}-portable.${ext}",
+      "requestExecutionLevel": "asInvoker"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "raghukumawat",
+      "repo": "inventory-manager-pro",
+      "releaseType": "release"
+    },
+    "compression": "maximum",
+    "electronUpdaterCompatibility": ">=4.0.0",
+    "buildDependenciesFromSource": false,
+    "nodeGypRebuild": false,
+    "npmRebuild": false,
+    "nativeRebuilder": "sequential"
+  },
+  "features": {
+    "autoUpdater": {
+      "enabled": true,
+      "checkInterval": 24,
+      "allowPrerelease": false,
+      "autoDownload": false,
+      "autoInstallOnAppQuit": true
+    },
+    "licensing": {
+      "enabled": true,
+      "gracePeriodDays": 7,
+      "offlineMode": true,
+      "deviceActivation": true
+    },
+    "logging": {
+      "enabled": true,
+      "level": "info",
+      "rotation": "daily",
+      "maxSize": "10m",
+      "maxFiles": "7d",
+      "supportBundle": true
+    },
+    "mediaManager": {
+      "enabled": true,
+      "ffmpegIntegration": true,
+      "thumbnailGeneration": true,
+      "videoCompression": true
+    },
+    "security": {
+      "dataSanitization": true,
+      "secureStorage": true,
+      "encryptedLogs": false,
+      "codeSigningRequired": false
+    }
+  },
+  "deployment": {
+    "environments": {
+      "development": {
+        "updateServer": "http://localhost:3000/updates",
+        "licenseServer": "http://localhost:3001/license",
+        "logLevel": "debug"
+      },
+      "staging": {
+        "updateServer": "https://staging-api.inventorymanager.pro/updates",
+        "licenseServer": "https://staging-api.inventorymanager.pro/license",
+        "logLevel": "info"
+      },
+      "production": {
+        "updateServer": "https://api.inventorymanager.pro/updates",
+        "licenseServer": "https://api.inventorymanager.pro/license",
+        "logLevel": "warn"
+      }
+    },
+    "channels": {
+      "stable": {
+        "description": "Stable release channel",
+        "autoUpdate": true,
+        "prerelease": false
+      },
+      "beta": {
+        "description": "Beta testing channel",
+        "autoUpdate": true,
+        "prerelease": true
+      },
+      "alpha": {
+        "description": "Alpha development channel",
+        "autoUpdate": false,
+        "prerelease": true
+      }
+    }
+  },
+  "quality": {
+    "codeQuality": {
+      "linting": true,
+      "typeChecking": false,
+      "testing": true,
+      "coverage": false
+    },
+    "security": {
+      "vulnerabilityScanning": true,
+      "dependencyAudit": true,
+      "codeSigningValidation": true
+    },
+    "performance": {
+      "bundleAnalysis": true,
+      "memoryProfiling": false,
+      "startupTiming": true
+    }
+  },
+  "support": {
+    "documentation": "https://docs.inventorymanager.pro",
+    "community": "https://community.inventorymanager.pro",
+    "email": "support@inventorymanager.pro",
+    "website": "https://inventorymanager.pro",
+    "issueTracker": "https://github.com/raghukumawat/inventory-manager-pro/issues"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "version": "1.1.0",
+  "releaseDate": "2024-01-15T10:00:00Z",
+  "changelog": [
+    "Added Advanced Media Manager with FFmpeg integration",
+    "Implemented comprehensive logging and support system",
+    "Enhanced scheduler with offline safety features",
+    "Added professional auto-updater with version management",
+    "Improved database performance and concurrency handling",
+    "Enhanced UI with modern design and responsive layout",
+    "Added comprehensive testing and validation framework",
+    "Implemented secure data sanitization and IPC communication"
+  ],
+  "downloadUrl": "https://github.com/raghukumawat/inventory-manager-pro/releases/download/v1.1.0/InventoryManagerPro-1.1.0-Setup.exe",
+  "minimumVersion": "1.0.0",
+  "forceUpdate": false,
+  "checksums": {
+    "sha256": "placeholder-will-be-generated-during-build",
+    "md5": "placeholder-will-be-generated-during-build"
+  },
+  "releaseNotes": "https://github.com/raghukumawat/inventory-manager-pro/releases/tag/v1.1.0",
+  "updateSize": 0,
+  "platforms": {
+    "win32": {
+      "x64": {
+        "url": "https://github.com/raghukumawat/inventory-manager-pro/releases/download/v1.1.0/InventoryManagerPro-1.1.0-Setup.exe",
+        "size": 0,
+        "checksum": "placeholder-checksum"
+      },
+      "ia32": {
+        "url": "https://github.com/raghukumawat/inventory-manager-pro/releases/download/v1.1.0/InventoryManagerPro-1.1.0-ia32-Setup.exe",
+        "size": 0,
+        "checksum": "placeholder-checksum"
+      }
+    }
+  },
+  "features": {
+    "mediaManager": {
+      "version": "1.1.0",
+      "description": "Advanced media processing with FFmpeg integration"
+    },
+    "autoUpdater": {
+      "version": "1.1.0", 
+      "description": "Professional auto-update system with changelog display"
+    },
+    "offlineMode": {
+      "version": "1.1.0",
+      "description": "7-day offline grace period with license management"
+    },
+    "logging": {
+      "version": "1.1.0",
+      "description": "Comprehensive logging with support bundle export"
+    }
+  },
+  "requirements": {
+    "os": "win32",
+    "arch": ["x64", "ia32"],
+    "node": ">=18.0.0",
+    "electron": ">=27.0.0"
+  },
+  "security": {
+    "signatureRequired": false,
+    "checksumValidation": true,
+    "httpsOnly": true
+  }
+}

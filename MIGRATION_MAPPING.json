@@ -1,0 +1,2416 @@
+{
+  "generated": "2025-11-03T18:41:49.779Z",
+  "summary": {
+    "total_python_files": 165,
+    "migrated_files": 2,
+    "missing_files": 163,
+    "partial_implementations": 3,
+    "manual_todos": 6
+  },
+  "migration_status": {
+    "migrated_files": [
+      {
+        "python_file": "main.py",
+        "node_file": "src\\main.js",
+        "category": "entry",
+        "priority": "high"
+      },
+      {
+        "python_file": "tasks\\page_poster_task.py",
+        "node_file": "src\\tasks\\pagePoster.js",
+        "category": "other",
+        "priority": "low"
+      }
+    ],
+    "missing_files": [
+      {
+        "python_file": "automation\\login_automator.py",
+        "category": "other",
+        "priority": "high",
+        "description": "automation/login_automator.py"
+      },
+      {
+        "python_file": "browser\\browser_manager.py",
+        "category": "other",
+        "priority": "high",
+        "description": "browser/browser_manager.py"
+      },
+      {
+        "python_file": "browser\\database_operations.py",
+        "category": "other",
+        "priority": "high",
+        "description": "browser/database_operations.py"
+      },
+      {
+        "python_file": "database\\admin_operations.py",
+        "category": "other",
+        "priority": "high",
+        "description": "database/admin_operations.py"
+      },
+      {
+        "python_file": "database\\auto_login_operations.py",
+        "category": "other",
+        "priority": "high",
+        "description": "database/auto_login_operations.py"
+      },
+      {
+        "python_file": "database\\connection.py",
+        "category": "other",
+        "priority": "high",
+        "description": "database/connection.py"
+      },
+      {
+        "python_file": "database\\operations.py",
+        "category": "other",
+        "priority": "high",
+        "description": "database/operations.py"
+      },
+      {
+        "python_file": "database\\read_operations.py",
+        "category": "other",
+        "priority": "high",
+        "description": "database/read_operations.py"
+      },
+      {
+        "python_file": "database\\write_operations.py",
+        "category": "other",
+        "priority": "high",
+        "description": "database/write_operations.py"
+      },
+      {
+        "python_file": "ui\\main_window.py",
+        "category": "other",
+        "priority": "high",
+        "description": "Main application window with menus, toolbar, and data management"
+      },
+      {
+        "python_file": "audit\\__init__.py",
+        "category": "other",
+        "priority": "low",
+        "description": "Audit system package"
+      },
+      {
+        "python_file": "audit\\audit_logger.py",
+        "category": "other",
+        "priority": "low",
+        "description": "audit/audit_logger.py"
+      },
+      {
+        "python_file": "audit\\data_models.py",
+        "category": "other",
+        "priority": "low",
+        "description": "audit/data_models.py"
+      },
+      {
+        "python_file": "audit\\report_generator.py",
+        "category": "other",
+        "priority": "low",
+        "description": "audit/report_generator.py"
+      },
+      {
+        "python_file": "automation\\auto_login_manager.py",
+        "category": "other",
+        "priority": "low",
+        "description": "automation/auto_login_manager.py"
+      },
+      {
+        "python_file": "automation\\browser_controller.py",
+        "category": "other",
+        "priority": "low",
+        "description": "automation/browser_controller.py"
+      },
+      {
+        "python_file": "automation\\captcha_solver.py",
+        "category": "other",
+        "priority": "low",
+        "description": "automation/captcha_solver.py"
+      },
+      {
+        "python_file": "automation\\page_extractor_worker.py",
+        "category": "other",
+        "priority": "low",
+        "description": "automation/page_extractor_worker.py"
+      },
+      {
+        "python_file": "automation\\session_worker.py",
+        "category": "other",
+        "priority": "low",
+        "description": "automation/session_worker.py"
+      },
+      {
+        "python_file": "automation\\task_manager.py",
+        "category": "other",
+        "priority": "low",
+        "description": "automation/task_manager.py"
+      },
+      {
+        "python_file": "automation\\window_positioner.py",
+        "category": "other",
+        "priority": "low",
+        "description": "automation/window_positioner.py"
+      },
+      {
+        "python_file": "browser\\__init__.py",
+        "category": "other",
+        "priority": "low",
+        "description": "browser/__init__.py"
+      },
+      {
+        "python_file": "browser\\account_checker.py",
+        "category": "other",
+        "priority": "low",
+        "description": "browser/account_checker.py"
+      },
+      {
+        "python_file": "browser\\anti_detection.py",
+        "category": "other",
+        "priority": "low",
+        "description": "browser/anti_detection.py"
+      },
+      {
+        "python_file": "browser\\auto_login_controller.py",
+        "category": "other",
+        "priority": "low",
+        "description": "browser/auto_login_controller.py"
+      },
+      {
+        "python_file": "browser\\auto_login_manager.py",
+        "category": "other",
+        "priority": "low",
+        "description": "browser/auto_login_manager.py"
+      },
+      {
+        "python_file": "browser\\basic_2fa_handler.py",
+        "category": "other",
+        "priority": "low",
+        "description": "browser/basic_2fa_handler.py"
+      },
+      {
+        "python_file": "browser\\browser_opener.py",
+        "category": "other",
+        "priority": "low",
+        "description": "browser/browser_opener.py"
+      },
+      {
+        "python_file": "browser\\cloudflare_utils.py",
+        "category": "other",
+        "priority": "low",
+        "description": "browser/cloudflare_utils.py"
+      },
+      {
+        "python_file": "browser\\config.py",
+        "category": "other",
+        "priority": "low",
+        "description": "Configuration management for browser module"
+      },
+      {
+        "python_file": "browser\\cookie_injector_runtime.py",
+        "category": "other",
+        "priority": "low",
+        "description": "browser/cookie_injector_runtime.py"
+      },
+      {
+        "python_file": "browser\\cookie_manager.py",
+        "category": "other",
+        "priority": "low",
+        "description": "browser/cookie_manager.py"
+      },
+      {
+        "python_file": "browser\\error_handler.py",
+        "category": "other",
+        "priority": "low",
+        "description": "browser/error_handler.py"
+      },
+      {
+        "python_file": "browser\\fingerprint_importer.py",
+        "category": "other",
+        "priority": "low",
+        "description": "browser/fingerprint_importer.py"
+      },
+      {
+        "python_file": "browser\\humanizer.py",
+        "category": "other",
+        "priority": "low",
+        "description": "browser/humanizer.py"
+      },
+      {
+        "python_file": "browser\\interfaces.py",
+        "category": "other",
+        "priority": "low",
+        "description": "browser/interfaces.py"
+      },
+      {
+        "python_file": "browser\\models.py",
+        "category": "other",
+        "priority": "low",
+        "description": "Data models and configuration classes for browser module"
+      },
+      {
+        "python_file": "browser\\profile_controller.py",
+        "category": "other",
+        "priority": "low",
+        "description": "browser/profile_controller.py"
+      },
+      {
+        "python_file": "browser\\proxy_integrator.py",
+        "category": "other",
+        "priority": "low",
+        "description": "browser/proxy_integrator.py"
+      },
+      {
+        "python_file": "browser\\selenium_automator.py",
+        "category": "other",
+        "priority": "low",
+        "description": "browser/selenium_automator.py"
+      },
+      {
+        "python_file": "browser\\selenium_cookie_injector.py",
+        "category": "other",
+        "priority": "low",
+        "description": "browser/selenium_cookie_injector.py"
+      },
+      {
+        "python_file": "browser\\session_manager.py",
+        "category": "other",
+        "priority": "low",
+        "description": "browser/session_manager.py"
+      },
+      {
+        "python_file": "browser\\session_monitor.py",
+        "category": "other",
+        "priority": "low",
+        "description": "browser/session_monitor.py"
+      },
+      {
+        "python_file": "browser\\smart_2fa_handler.py",
+        "category": "other",
+        "priority": "low",
+        "description": "browser/smart_2fa_handler.py"
+      },
+      {
+        "python_file": "browser\\smart_parser.py",
+        "category": "other",
+        "priority": "low",
+        "description": "browser/smart_parser.py"
+      },
+      {
+        "python_file": "browser\\timing_2fa_handler.py",
+        "category": "other",
+        "priority": "low",
+        "description": "browser/timing_2fa_handler.py"
+      },
+      {
+        "python_file": "browser\\timing_profiler.py",
+        "category": "other",
+        "priority": "low",
+        "description": "browser/timing_profiler.py"
+      },
+      {
+        "python_file": "check_environment.py",
+        "category": "other",
+        "priority": "low",
+        "description": "!/usr/bin/env python3"
+      },
+      {
+        "python_file": "database\\__init__.py",
+        "category": "other",
+        "priority": "low",
+        "description": "database/__init__.py"
+      },
+      {
+        "python_file": "database\\batch_helpers.py",
+        "category": "other",
+        "priority": "low",
+        "description": "database/batch_helpers.py"
+      },
+      {
+        "python_file": "database\\connection_pool.py",
+        "category": "other",
+        "priority": "low",
+        "description": "database/connection_pool.py"
+      },
+      {
+        "python_file": "database\\create_indexes.py",
+        "category": "other",
+        "priority": "low",
+        "description": "database/create_indexes.py"
+      },
+      {
+        "python_file": "database\\decorators.py",
+        "category": "other",
+        "priority": "low",
+        "description": "database/decorators.py"
+      },
+      {
+        "python_file": "database\\field_normalizers.py",
+        "category": "other",
+        "priority": "low",
+        "description": "database/field_normalizers.py"
+      },
+      {
+        "python_file": "database\\page_merge_helper.py",
+        "category": "other",
+        "priority": "low",
+        "description": "database/page_merge_helper.py"
+      },
+      {
+        "python_file": "database\\query_cache.py",
+        "category": "other",
+        "priority": "low",
+        "description": "database/query_cache.py"
+      },
+      {
+        "python_file": "database\\query_helpers.py",
+        "category": "other",
+        "priority": "low",
+        "description": "database/query_helpers.py"
+      },
+      {
+        "python_file": "dialogs\\__init__.py",
+        "category": "other",
+        "priority": "low",
+        "description": "dialogs/__init__.py"
+      },
+      {
+        "python_file": "dialogs\\account_checker.py",
+        "category": "other",
+        "priority": "low",
+        "description": "dialogs/account_checker.py"
+      },
+      {
+        "python_file": "dialogs\\account_page.py",
+        "category": "other",
+        "priority": "low",
+        "description": "dialogs/account_page.py"
+      },
+      {
+        "python_file": "dialogs\\auto_login_progress.py",
+        "category": "other",
+        "priority": "low",
+        "description": "dialogs/auto_login_progress.py"
+      },
+      {
+        "python_file": "dialogs\\bulk_add.py",
+        "category": "other",
+        "priority": "low",
+        "description": "dialogs/bulk_add.py"
+      },
+      {
+        "python_file": "dialogs\\bulk_edit.py",
+        "category": "other",
+        "priority": "low",
+        "description": "dialogs/bulk_edit.py"
+      },
+      {
+        "python_file": "dialogs\\column_settings.py",
+        "category": "other",
+        "priority": "low",
+        "description": "dialogs/column_settings.py"
+      },
+      {
+        "python_file": "dialogs\\general_configuration.py",
+        "category": "other",
+        "priority": "low",
+        "description": "dialogs/general_configuration.py"
+      },
+      {
+        "python_file": "dialogs\\health_dashboard.py",
+        "category": "other",
+        "priority": "low",
+        "description": "dialogs/health_dashboard.py"
+      },
+      {
+        "python_file": "dialogs\\page_info_extractor.py",
+        "category": "other",
+        "priority": "low",
+        "description": "dialogs/page_info_extractor.py"
+      },
+      {
+        "python_file": "dialogs\\progress_dialog.py",
+        "category": "other",
+        "priority": "low",
+        "description": "dialogs/progress_dialog.py"
+      },
+      {
+        "python_file": "dialogs\\schedule_helpers.py",
+        "category": "other",
+        "priority": "low",
+        "description": "dialogs/schedule_helpers.py"
+      },
+      {
+        "python_file": "dialogs\\schedule_media.py",
+        "category": "other",
+        "priority": "low",
+        "description": "dialogs/schedule_media.py"
+      },
+      {
+        "python_file": "dialogs\\schedule_photo.py",
+        "category": "other",
+        "priority": "low",
+        "description": "dialogs/schedule_photo.py"
+      },
+      {
+        "python_file": "dialogs\\settings_dialogs.py",
+        "category": "other",
+        "priority": "low",
+        "description": "dialogs/settings_dialogs.py"
+      },
+      {
+        "python_file": "dialogs\\task_dialog.py",
+        "category": "other",
+        "priority": "low",
+        "description": "dialogs/task_dialog.py"
+      },
+      {
+        "python_file": "dialogs\\task_log_viewer.py",
+        "category": "other",
+        "priority": "low",
+        "description": "dialogs/task_log_viewer.py"
+      },
+      {
+        "python_file": "dialogs\\utility.py",
+        "category": "other",
+        "priority": "low",
+        "description": "dialogs/utility.py"
+      },
+      {
+        "python_file": "enable_debug_logging.py",
+        "category": "other",
+        "priority": "low",
+        "description": "!/usr/bin/env python3"
+      },
+      {
+        "python_file": "handlers\\__init__.py",
+        "category": "other",
+        "priority": "low",
+        "description": "handlers/__init__.py"
+      },
+      {
+        "python_file": "handlers\\browser_handler.py",
+        "category": "other",
+        "priority": "low",
+        "description": "handlers/browser_handler.py"
+      },
+      {
+        "python_file": "handlers\\browser_settings_handler.py",
+        "category": "other",
+        "priority": "low",
+        "description": "handlers/browser_settings_handler.py"
+      },
+      {
+        "python_file": "handlers\\bulk_handlers.py",
+        "category": "other",
+        "priority": "low",
+        "description": "handlers/bulk_handlers.py"
+      },
+      {
+        "python_file": "handlers\\crud_handlers.py",
+        "category": "other",
+        "priority": "low",
+        "description": "handlers/crud_handlers.py"
+      },
+      {
+        "python_file": "handlers\\event_handler.py",
+        "category": "other",
+        "priority": "low",
+        "description": "handlers/event_handler.py"
+      },
+      {
+        "python_file": "handlers\\filter_handlers.py",
+        "category": "other",
+        "priority": "low",
+        "description": "handlers/filter_handlers.py"
+      },
+      {
+        "python_file": "handlers\\menu_handlers.py",
+        "category": "other",
+        "priority": "low",
+        "description": "handlers/menu_handlers.py"
+      },
+      {
+        "python_file": "handlers\\table_handlers.py",
+        "category": "other",
+        "priority": "low",
+        "description": "handlers/table_handlers.py"
+      },
+      {
+        "python_file": "handlers\\table_handlers_refactored.py",
+        "category": "other",
+        "priority": "low",
+        "description": "handlers/table_handlers_refactored.py"
+      },
+      {
+        "python_file": "repositories\\__init__.py",
+        "category": "other",
+        "priority": "low",
+        "description": "repositories/__init__.py"
+      },
+      {
+        "python_file": "repositories\\account_repository.py",
+        "category": "other",
+        "priority": "low",
+        "description": "repositories/account_repository.py"
+      },
+      {
+        "python_file": "repositories\\base_repository.py",
+        "category": "other",
+        "priority": "low",
+        "description": "repositories/base_repository.py"
+      },
+      {
+        "python_file": "selenium_hardening\\__init__.py",
+        "category": "other",
+        "priority": "low",
+        "description": "No description available"
+      },
+      {
+        "python_file": "selenium_hardening\\anti_detection.py",
+        "category": "other",
+        "priority": "low",
+        "description": "selenium_hardening/anti_detection.py"
+      },
+      {
+        "python_file": "selenium_hardening\\browser_launcher.py",
+        "category": "other",
+        "priority": "low",
+        "description": "No description available"
+      },
+      {
+        "python_file": "selenium_hardening\\config.py",
+        "category": "other",
+        "priority": "low",
+        "description": "No description available"
+      },
+      {
+        "python_file": "selenium_hardening\\dom_stability.py",
+        "category": "other",
+        "priority": "low",
+        "description": "No description available"
+      },
+      {
+        "python_file": "selenium_hardening\\error_handler.py",
+        "category": "other",
+        "priority": "low",
+        "description": "No description available"
+      },
+      {
+        "python_file": "selenium_hardening\\example_usage.py",
+        "category": "other",
+        "priority": "low",
+        "description": "No description available"
+      },
+      {
+        "python_file": "selenium_hardening\\humanization.py",
+        "category": "other",
+        "priority": "low",
+        "description": "No description available"
+      },
+      {
+        "python_file": "selenium_hardening\\monitoring.py",
+        "category": "other",
+        "priority": "low",
+        "description": "No description available"
+      },
+      {
+        "python_file": "selenium_hardening\\profile_manager.py",
+        "category": "other",
+        "priority": "low",
+        "description": "No description available"
+      },
+      {
+        "python_file": "selenium_hardening\\security.py",
+        "category": "other",
+        "priority": "low",
+        "description": "No description available"
+      },
+      {
+        "python_file": "selenium_hardening\\session_manager.py",
+        "category": "other",
+        "priority": "low",
+        "description": "No description available"
+      },
+      {
+        "python_file": "selenium_hardening\\totp_handler.py",
+        "category": "other",
+        "priority": "low",
+        "description": "No description available"
+      },
+      {
+        "python_file": "selenium_hardening\\two_factor_auth.py",
+        "category": "other",
+        "priority": "low",
+        "description": "No description available"
+      },
+      {
+        "python_file": "services\\__init__.py",
+        "category": "other",
+        "priority": "low",
+        "description": "services/__init__.py"
+      },
+      {
+        "python_file": "services\\account_service.py",
+        "category": "other",
+        "priority": "low",
+        "description": "services/account_service.py"
+      },
+      {
+        "python_file": "services\\base_service.py",
+        "category": "other",
+        "priority": "low",
+        "description": "services/base_service.py"
+      },
+      {
+        "python_file": "tasks\\__init__.py",
+        "category": "other",
+        "priority": "low",
+        "description": "Task management system"
+      },
+      {
+        "python_file": "tasks\\base_task.py",
+        "category": "other",
+        "priority": "low",
+        "description": "tasks/base_task.py"
+      },
+      {
+        "python_file": "tests\\__init__.py",
+        "category": "tests",
+        "priority": "low",
+        "description": "Test package initialization"
+      },
+      {
+        "python_file": "tests\\test_architecture_improvements.py",
+        "category": "tests",
+        "priority": "low",
+        "description": "tests/test_architecture_improvements.py"
+      },
+      {
+        "python_file": "tests\\test_browser_launch.py",
+        "category": "tests",
+        "priority": "low",
+        "description": "No description available"
+      },
+      {
+        "python_file": "tests\\test_browser_launch_verification.py",
+        "category": "tests",
+        "priority": "low",
+        "description": "No description available"
+      },
+      {
+        "python_file": "tests\\test_code_quality_improvements.py",
+        "category": "tests",
+        "priority": "low",
+        "description": "No description available"
+      },
+      {
+        "python_file": "tests\\test_integration_account.py",
+        "category": "tests",
+        "priority": "low",
+        "description": "tests/test_integration_account.py"
+      },
+      {
+        "python_file": "tests\\test_performance_optimizations.py",
+        "category": "tests",
+        "priority": "low",
+        "description": "No description available"
+      },
+      {
+        "python_file": "tests\\test_phase5_feature_enhancements.py",
+        "category": "tests",
+        "priority": "low",
+        "description": "tests/test_phase5_feature_enhancements.py"
+      },
+      {
+        "python_file": "tests\\test_proxy_config_bug.py",
+        "category": "tests",
+        "priority": "low",
+        "description": "No description available"
+      },
+      {
+        "python_file": "tests\\test_qthread_lifecycle.py",
+        "category": "tests",
+        "priority": "low",
+        "description": "No description available"
+      },
+      {
+        "python_file": "tests\\test_validators.py",
+        "category": "tests",
+        "priority": "low",
+        "description": "tests/test_validators.py"
+      },
+      {
+        "python_file": "ui\\__init__.py",
+        "category": "other",
+        "priority": "low",
+        "description": "UI package initialization"
+      },
+      {
+        "python_file": "ui\\admin_manager_dialog.py",
+        "category": "other",
+        "priority": "low",
+        "description": "ui/admin_manager_dialog.py"
+      },
+      {
+        "python_file": "ui\\frozen_table.py",
+        "category": "other",
+        "priority": "low",
+        "description": "ui/frozen_table.py"
+      },
+      {
+        "python_file": "ui\\helpers.py",
+        "category": "other",
+        "priority": "low",
+        "description": "Reusable UI helper functions to eliminate code duplication"
+      },
+      {
+        "python_file": "ui\\main_widget.py",
+        "category": "other",
+        "priority": "low",
+        "description": "Central widget with all UI components"
+      },
+      {
+        "python_file": "ui\\page_merge_dialog.py",
+        "category": "other",
+        "priority": "low",
+        "description": "ui/page_merge_dialog.py"
+      },
+      {
+        "python_file": "ui\\schedule_formatters.py",
+        "category": "other",
+        "priority": "low",
+        "description": "ui/schedule_formatters.py"
+      },
+      {
+        "python_file": "ui\\splash_handler.py",
+        "category": "other",
+        "priority": "low",
+        "description": "ui/splash_handler.py"
+      },
+      {
+        "python_file": "ui\\table_builder.py",
+        "category": "other",
+        "priority": "low",
+        "description": "ui/table_builder.py"
+      },
+      {
+        "python_file": "ui\\table_populator.py",
+        "category": "other",
+        "priority": "low",
+        "description": "ui/table_populator.py"
+      },
+      {
+        "python_file": "utils\\__init__.py",
+        "category": "other",
+        "priority": "low",
+        "description": "Utils package initialization"
+      },
+      {
+        "python_file": "utils\\app_initializer.py",
+        "category": "other",
+        "priority": "low",
+        "description": "utils/app_initializer.py"
+      },
+      {
+        "python_file": "utils\\auto_login_validator.py",
+        "category": "other",
+        "priority": "low",
+        "description": "utils/auto_login_validator.py"
+      },
+      {
+        "python_file": "utils\\backup_manager.py",
+        "category": "other",
+        "priority": "low",
+        "description": "utils/backup_manager.py"
+      },
+      {
+        "python_file": "utils\\browser_integration.py",
+        "category": "other",
+        "priority": "low",
+        "description": "utils/browser_integration.py"
+      },
+      {
+        "python_file": "utils\\column_layout_manager.py",
+        "category": "other",
+        "priority": "low",
+        "description": "utils/column_layout_manager.py"
+      },
+      {
+        "python_file": "utils\\config.py",
+        "category": "other",
+        "priority": "low",
+        "description": "Unified import point for all config modules (backward compatibility)"
+      },
+      {
+        "python_file": "utils\\config_columns.py",
+        "category": "other",
+        "priority": "low",
+        "description": "utils/config_columns.py"
+      },
+      {
+        "python_file": "utils\\config_manager.py",
+        "category": "other",
+        "priority": "low",
+        "description": "utils/config_manager.py"
+      },
+      {
+        "python_file": "utils\\config_settings.py",
+        "category": "other",
+        "priority": "low",
+        "description": "utils/config_settings.py"
+      },
+      {
+        "python_file": "utils\\config_styles.py",
+        "category": "other",
+        "priority": "low",
+        "description": "utils/config_styles.py"
+      },
+      {
+        "python_file": "utils\\constants.py",
+        "category": "other",
+        "priority": "low",
+        "description": "utils/constants.py"
+      },
+      {
+        "python_file": "utils\\error_manager.py",
+        "category": "other",
+        "priority": "low",
+        "description": "utils/error_manager.py"
+      },
+      {
+        "python_file": "utils\\exceptions.py",
+        "category": "other",
+        "priority": "low",
+        "description": "utils/exceptions.py"
+      },
+      {
+        "python_file": "utils\\export_manager.py",
+        "category": "other",
+        "priority": "low",
+        "description": "utils/export_manager.py"
+      },
+      {
+        "python_file": "utils\\facebook_token_extractor.py",
+        "category": "other",
+        "priority": "low",
+        "description": "utils/facebook_token_extractor.py"
+      },
+      {
+        "python_file": "utils\\input_validators.py",
+        "category": "other",
+        "priority": "low",
+        "description": "utils/input_validators.py"
+      },
+      {
+        "python_file": "utils\\key_manager.py",
+        "category": "other",
+        "priority": "low",
+        "description": "utils/key_manager.py"
+      },
+      {
+        "python_file": "utils\\metrics_collector.py",
+        "category": "other",
+        "priority": "low",
+        "description": "utils/metrics_collector.py"
+      },
+      {
+        "python_file": "utils\\metrics_logger.py",
+        "category": "other",
+        "priority": "low",
+        "description": "utils/metrics_logger.py"
+      },
+      {
+        "python_file": "utils\\migrate_encrypt_credentials.py",
+        "category": "other",
+        "priority": "low",
+        "description": "utils/migrate_encrypt_credentials.py"
+      },
+      {
+        "python_file": "utils\\migrate_remove_profile_id_unique.py",
+        "category": "other",
+        "priority": "low",
+        "description": "!/usr/bin/env python3"
+      },
+      {
+        "python_file": "utils\\migrate_uid_primary.py",
+        "category": "other",
+        "priority": "low",
+        "description": "!/usr/bin/env python3"
+      },
+      {
+        "python_file": "utils\\resource_helper.py",
+        "category": "other",
+        "priority": "low",
+        "description": "if getattr(sys, \"frozen\", False):          # running as PyInstaller EXE"
+      },
+      {
+        "python_file": "utils\\result.py",
+        "category": "other",
+        "priority": "low",
+        "description": "Type-safe Result object to replace inconsistent tuple returns"
+      },
+      {
+        "python_file": "utils\\retry_helpers.py",
+        "category": "other",
+        "priority": "low",
+        "description": "utils/retry_helpers.py"
+      },
+      {
+        "python_file": "utils\\secure_data_manager.py",
+        "category": "other",
+        "priority": "low",
+        "description": "utils/secure_data_manager.py"
+      },
+      {
+        "python_file": "utils\\task_log_manager.py",
+        "category": "other",
+        "priority": "low",
+        "description": "utils/task_log_manager.py"
+      },
+      {
+        "python_file": "utils\\validators.py",
+        "category": "other",
+        "priority": "low",
+        "description": "utils/validators.py"
+      },
+      {
+        "python_file": "workers\\__init__.py",
+        "category": "other",
+        "priority": "low",
+        "description": "workers/__init__.py"
+      },
+      {
+        "python_file": "workers\\base_worker.py",
+        "category": "other",
+        "priority": "low",
+        "description": "workers/base_worker.py"
+      },
+      {
+        "python_file": "workers\\browser_open_worker.py",
+        "category": "other",
+        "priority": "low",
+        "description": "workers/browser_open_worker.py"
+      },
+      {
+        "python_file": "workers\\bulk_operation_worker.py",
+        "category": "other",
+        "priority": "low",
+        "description": "workers/bulk_operation_worker.py"
+      },
+      {
+        "python_file": "workers\\page_api_extractor_worker.py",
+        "category": "other",
+        "priority": "low",
+        "description": "workers/page_api_extractor_worker.py"
+      }
+    ],
+    "partial_implementations": [
+      {
+        "file": "src/ui/app.js",
+        "description": "Basic UI implemented, missing advanced features like column settings, bulk operations",
+        "missing_features": [
+          "Column settings dialog",
+          "Bulk edit operations",
+          "Advanced filtering",
+          "Export/import"
+        ]
+      },
+      {
+        "file": "src/browser/login.js",
+        "description": "Login automation implemented, CAPTCHA handling needs manual intervention",
+        "missing_features": [
+          "Automatic CAPTCHA solving",
+          "Advanced 2FA handling",
+          "Session persistence optimization"
+        ]
+      },
+      {
+        "file": "src/tasks/pagePoster.js",
+        "description": "Basic posting implemented, media upload needs enhancement",
+        "missing_features": [
+          "Advanced media upload",
+          "Post scheduling",
+          "Bulk posting",
+          "Post templates"
+        ]
+      }
+    ],
+    "manual_todos": [
+      {
+        "category": "Security",
+        "task": "Migrate existing Fernet-encrypted data to AES-256-GCM",
+        "priority": "high",
+        "files": [
+          "src/utils/secureData.js"
+        ],
+        "description": "Python version uses Fernet encryption, Node version uses AES-256-GCM. Need migration utility."
+      },
+      {
+        "category": "Browser",
+        "task": "Enhance anti-detection measures",
+        "priority": "high",
+        "files": [
+          "src/browser/browserManager.js"
+        ],
+        "description": "Add more sophisticated fingerprint masking and behavior randomization."
+      },
+      {
+        "category": "UI",
+        "task": "Implement advanced table features",
+        "priority": "medium",
+        "files": [
+          "src/ui/app.js",
+          "src/ui/styles.css"
+        ],
+        "description": "Column resizing, sorting, filtering, and custom layouts need implementation."
+      },
+      {
+        "category": "Tasks",
+        "task": "Implement media processing pipeline",
+        "priority": "medium",
+        "files": [
+          "src/media/"
+        ],
+        "description": "Video/image processing, yt-dlp integration, ffmpeg wrapper needed."
+      },
+      {
+        "category": "Scheduling",
+        "task": "Implement cron-based scheduling",
+        "priority": "medium",
+        "files": [
+          "src/tasks/scheduler.js"
+        ],
+        "description": "Advanced scheduling with cron expressions, recurring tasks, and queue management."
+      },
+      {
+        "category": "Testing",
+        "task": "Expand test coverage",
+        "priority": "low",
+        "files": [
+          "src/test/"
+        ],
+        "description": "Add unit tests, integration tests, and end-to-end testing scenarios."
+      }
+    ]
+  },
+  "detailed_mappings": {
+    "audit\\__init__.py": {
+      "python_path": "audit\\__init__.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "Audit system package"
+    },
+    "audit\\audit_logger.py": {
+      "python_path": "audit\\audit_logger.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "audit/audit_logger.py"
+    },
+    "audit\\data_models.py": {
+      "python_path": "audit\\data_models.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "audit/data_models.py"
+    },
+    "audit\\report_generator.py": {
+      "python_path": "audit\\report_generator.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "audit/report_generator.py"
+    },
+    "automation\\auto_login_manager.py": {
+      "python_path": "automation\\auto_login_manager.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "automation/auto_login_manager.py"
+    },
+    "automation\\browser_controller.py": {
+      "python_path": "automation\\browser_controller.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "automation/browser_controller.py"
+    },
+    "automation\\captcha_solver.py": {
+      "python_path": "automation\\captcha_solver.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "automation/captcha_solver.py"
+    },
+    "automation\\login_automator.py": {
+      "python_path": "automation\\login_automator.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "high",
+      "description": "automation/login_automator.py"
+    },
+    "automation\\page_extractor_worker.py": {
+      "python_path": "automation\\page_extractor_worker.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "automation/page_extractor_worker.py"
+    },
+    "automation\\session_worker.py": {
+      "python_path": "automation\\session_worker.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "automation/session_worker.py"
+    },
+    "automation\\task_manager.py": {
+      "python_path": "automation\\task_manager.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "automation/task_manager.py"
+    },
+    "automation\\window_positioner.py": {
+      "python_path": "automation\\window_positioner.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "automation/window_positioner.py"
+    },
+    "browser\\__init__.py": {
+      "python_path": "browser\\__init__.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "browser/__init__.py"
+    },
+    "browser\\account_checker.py": {
+      "python_path": "browser\\account_checker.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "browser/account_checker.py"
+    },
+    "browser\\anti_detection.py": {
+      "python_path": "browser\\anti_detection.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "browser/anti_detection.py"
+    },
+    "browser\\auto_login_controller.py": {
+      "python_path": "browser\\auto_login_controller.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "browser/auto_login_controller.py"
+    },
+    "browser\\auto_login_manager.py": {
+      "python_path": "browser\\auto_login_manager.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "browser/auto_login_manager.py"
+    },
+    "browser\\basic_2fa_handler.py": {
+      "python_path": "browser\\basic_2fa_handler.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "browser/basic_2fa_handler.py"
+    },
+    "browser\\browser_manager.py": {
+      "python_path": "browser\\browser_manager.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "high",
+      "description": "browser/browser_manager.py"
+    },
+    "browser\\browser_opener.py": {
+      "python_path": "browser\\browser_opener.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "browser/browser_opener.py"
+    },
+    "browser\\cloudflare_utils.py": {
+      "python_path": "browser\\cloudflare_utils.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "browser/cloudflare_utils.py"
+    },
+    "browser\\config.py": {
+      "python_path": "browser\\config.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "Configuration management for browser module"
+    },
+    "browser\\cookie_injector_runtime.py": {
+      "python_path": "browser\\cookie_injector_runtime.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "browser/cookie_injector_runtime.py"
+    },
+    "browser\\cookie_manager.py": {
+      "python_path": "browser\\cookie_manager.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "browser/cookie_manager.py"
+    },
+    "browser\\database_operations.py": {
+      "python_path": "browser\\database_operations.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "high",
+      "description": "browser/database_operations.py"
+    },
+    "browser\\error_handler.py": {
+      "python_path": "browser\\error_handler.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "browser/error_handler.py"
+    },
+    "browser\\fingerprint_importer.py": {
+      "python_path": "browser\\fingerprint_importer.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "browser/fingerprint_importer.py"
+    },
+    "browser\\humanizer.py": {
+      "python_path": "browser\\humanizer.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "browser/humanizer.py"
+    },
+    "browser\\interfaces.py": {
+      "python_path": "browser\\interfaces.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "browser/interfaces.py"
+    },
+    "browser\\models.py": {
+      "python_path": "browser\\models.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "Data models and configuration classes for browser module"
+    },
+    "browser\\profile_controller.py": {
+      "python_path": "browser\\profile_controller.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "browser/profile_controller.py"
+    },
+    "browser\\proxy_integrator.py": {
+      "python_path": "browser\\proxy_integrator.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "browser/proxy_integrator.py"
+    },
+    "browser\\selenium_automator.py": {
+      "python_path": "browser\\selenium_automator.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "browser/selenium_automator.py"
+    },
+    "browser\\selenium_cookie_injector.py": {
+      "python_path": "browser\\selenium_cookie_injector.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "browser/selenium_cookie_injector.py"
+    },
+    "browser\\session_manager.py": {
+      "python_path": "browser\\session_manager.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "browser/session_manager.py"
+    },
+    "browser\\session_monitor.py": {
+      "python_path": "browser\\session_monitor.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "browser/session_monitor.py"
+    },
+    "browser\\smart_2fa_handler.py": {
+      "python_path": "browser\\smart_2fa_handler.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "browser/smart_2fa_handler.py"
+    },
+    "browser\\smart_parser.py": {
+      "python_path": "browser\\smart_parser.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "browser/smart_parser.py"
+    },
+    "browser\\timing_2fa_handler.py": {
+      "python_path": "browser\\timing_2fa_handler.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "browser/timing_2fa_handler.py"
+    },
+    "browser\\timing_profiler.py": {
+      "python_path": "browser\\timing_profiler.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "browser/timing_profiler.py"
+    },
+    "check_environment.py": {
+      "python_path": "check_environment.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "!/usr/bin/env python3"
+    },
+    "database\\__init__.py": {
+      "python_path": "database\\__init__.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "database/__init__.py"
+    },
+    "database\\admin_operations.py": {
+      "python_path": "database\\admin_operations.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "high",
+      "description": "database/admin_operations.py"
+    },
+    "database\\auto_login_operations.py": {
+      "python_path": "database\\auto_login_operations.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "high",
+      "description": "database/auto_login_operations.py"
+    },
+    "database\\batch_helpers.py": {
+      "python_path": "database\\batch_helpers.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "database/batch_helpers.py"
+    },
+    "database\\connection.py": {
+      "python_path": "database\\connection.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "high",
+      "description": "database/connection.py"
+    },
+    "database\\connection_pool.py": {
+      "python_path": "database\\connection_pool.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "database/connection_pool.py"
+    },
+    "database\\create_indexes.py": {
+      "python_path": "database\\create_indexes.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "database/create_indexes.py"
+    },
+    "database\\decorators.py": {
+      "python_path": "database\\decorators.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "database/decorators.py"
+    },
+    "database\\field_normalizers.py": {
+      "python_path": "database\\field_normalizers.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "database/field_normalizers.py"
+    },
+    "database\\operations.py": {
+      "python_path": "database\\operations.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "high",
+      "description": "database/operations.py"
+    },
+    "database\\page_merge_helper.py": {
+      "python_path": "database\\page_merge_helper.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "database/page_merge_helper.py"
+    },
+    "database\\query_cache.py": {
+      "python_path": "database\\query_cache.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "database/query_cache.py"
+    },
+    "database\\query_helpers.py": {
+      "python_path": "database\\query_helpers.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "database/query_helpers.py"
+    },
+    "database\\read_operations.py": {
+      "python_path": "database\\read_operations.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "high",
+      "description": "database/read_operations.py"
+    },
+    "database\\write_operations.py": {
+      "python_path": "database\\write_operations.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "high",
+      "description": "database/write_operations.py"
+    },
+    "dialogs\\__init__.py": {
+      "python_path": "dialogs\\__init__.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "dialogs/__init__.py"
+    },
+    "dialogs\\account_checker.py": {
+      "python_path": "dialogs\\account_checker.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "dialogs/account_checker.py"
+    },
+    "dialogs\\account_page.py": {
+      "python_path": "dialogs\\account_page.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "dialogs/account_page.py"
+    },
+    "dialogs\\auto_login_progress.py": {
+      "python_path": "dialogs\\auto_login_progress.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "dialogs/auto_login_progress.py"
+    },
+    "dialogs\\bulk_add.py": {
+      "python_path": "dialogs\\bulk_add.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "dialogs/bulk_add.py"
+    },
+    "dialogs\\bulk_edit.py": {
+      "python_path": "dialogs\\bulk_edit.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "dialogs/bulk_edit.py"
+    },
+    "dialogs\\column_settings.py": {
+      "python_path": "dialogs\\column_settings.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "dialogs/column_settings.py"
+    },
+    "dialogs\\general_configuration.py": {
+      "python_path": "dialogs\\general_configuration.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "dialogs/general_configuration.py"
+    },
+    "dialogs\\health_dashboard.py": {
+      "python_path": "dialogs\\health_dashboard.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "dialogs/health_dashboard.py"
+    },
+    "dialogs\\page_info_extractor.py": {
+      "python_path": "dialogs\\page_info_extractor.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "dialogs/page_info_extractor.py"
+    },
+    "dialogs\\progress_dialog.py": {
+      "python_path": "dialogs\\progress_dialog.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "dialogs/progress_dialog.py"
+    },
+    "dialogs\\schedule_helpers.py": {
+      "python_path": "dialogs\\schedule_helpers.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "dialogs/schedule_helpers.py"
+    },
+    "dialogs\\schedule_media.py": {
+      "python_path": "dialogs\\schedule_media.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "dialogs/schedule_media.py"
+    },
+    "dialogs\\schedule_photo.py": {
+      "python_path": "dialogs\\schedule_photo.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "dialogs/schedule_photo.py"
+    },
+    "dialogs\\settings_dialogs.py": {
+      "python_path": "dialogs\\settings_dialogs.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "dialogs/settings_dialogs.py"
+    },
+    "dialogs\\task_dialog.py": {
+      "python_path": "dialogs\\task_dialog.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "dialogs/task_dialog.py"
+    },
+    "dialogs\\task_log_viewer.py": {
+      "python_path": "dialogs\\task_log_viewer.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "dialogs/task_log_viewer.py"
+    },
+    "dialogs\\utility.py": {
+      "python_path": "dialogs\\utility.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "dialogs/utility.py"
+    },
+    "enable_debug_logging.py": {
+      "python_path": "enable_debug_logging.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "!/usr/bin/env python3"
+    },
+    "handlers\\__init__.py": {
+      "python_path": "handlers\\__init__.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "handlers/__init__.py"
+    },
+    "handlers\\browser_handler.py": {
+      "python_path": "handlers\\browser_handler.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "handlers/browser_handler.py"
+    },
+    "handlers\\browser_settings_handler.py": {
+      "python_path": "handlers\\browser_settings_handler.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "handlers/browser_settings_handler.py"
+    },
+    "handlers\\bulk_handlers.py": {
+      "python_path": "handlers\\bulk_handlers.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "handlers/bulk_handlers.py"
+    },
+    "handlers\\crud_handlers.py": {
+      "python_path": "handlers\\crud_handlers.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "handlers/crud_handlers.py"
+    },
+    "handlers\\event_handler.py": {
+      "python_path": "handlers\\event_handler.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "handlers/event_handler.py"
+    },
+    "handlers\\filter_handlers.py": {
+      "python_path": "handlers\\filter_handlers.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "handlers/filter_handlers.py"
+    },
+    "handlers\\menu_handlers.py": {
+      "python_path": "handlers\\menu_handlers.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "handlers/menu_handlers.py"
+    },
+    "handlers\\table_handlers.py": {
+      "python_path": "handlers\\table_handlers.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "handlers/table_handlers.py"
+    },
+    "handlers\\table_handlers_refactored.py": {
+      "python_path": "handlers\\table_handlers_refactored.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "handlers/table_handlers_refactored.py"
+    },
+    "main.py": {
+      "python_path": "main.py",
+      "node_path": "src\\main.js",
+      "category": "entry",
+      "status": "migrated",
+      "priority": "high",
+      "description": "main.py (Original Working Version)"
+    },
+    "repositories\\__init__.py": {
+      "python_path": "repositories\\__init__.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "repositories/__init__.py"
+    },
+    "repositories\\account_repository.py": {
+      "python_path": "repositories\\account_repository.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "repositories/account_repository.py"
+    },
+    "repositories\\base_repository.py": {
+      "python_path": "repositories\\base_repository.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "repositories/base_repository.py"
+    },
+    "selenium_hardening\\__init__.py": {
+      "python_path": "selenium_hardening\\__init__.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "No description available"
+    },
+    "selenium_hardening\\anti_detection.py": {
+      "python_path": "selenium_hardening\\anti_detection.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "selenium_hardening/anti_detection.py"
+    },
+    "selenium_hardening\\browser_launcher.py": {
+      "python_path": "selenium_hardening\\browser_launcher.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "No description available"
+    },
+    "selenium_hardening\\config.py": {
+      "python_path": "selenium_hardening\\config.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "No description available"
+    },
+    "selenium_hardening\\dom_stability.py": {
+      "python_path": "selenium_hardening\\dom_stability.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "No description available"
+    },
+    "selenium_hardening\\error_handler.py": {
+      "python_path": "selenium_hardening\\error_handler.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "No description available"
+    },
+    "selenium_hardening\\example_usage.py": {
+      "python_path": "selenium_hardening\\example_usage.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "No description available"
+    },
+    "selenium_hardening\\humanization.py": {
+      "python_path": "selenium_hardening\\humanization.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "No description available"
+    },
+    "selenium_hardening\\monitoring.py": {
+      "python_path": "selenium_hardening\\monitoring.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "No description available"
+    },
+    "selenium_hardening\\profile_manager.py": {
+      "python_path": "selenium_hardening\\profile_manager.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "No description available"
+    },
+    "selenium_hardening\\security.py": {
+      "python_path": "selenium_hardening\\security.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "No description available"
+    },
+    "selenium_hardening\\session_manager.py": {
+      "python_path": "selenium_hardening\\session_manager.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "No description available"
+    },
+    "selenium_hardening\\totp_handler.py": {
+      "python_path": "selenium_hardening\\totp_handler.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "No description available"
+    },
+    "selenium_hardening\\two_factor_auth.py": {
+      "python_path": "selenium_hardening\\two_factor_auth.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "No description available"
+    },
+    "services\\__init__.py": {
+      "python_path": "services\\__init__.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "services/__init__.py"
+    },
+    "services\\account_service.py": {
+      "python_path": "services\\account_service.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "services/account_service.py"
+    },
+    "services\\base_service.py": {
+      "python_path": "services\\base_service.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "services/base_service.py"
+    },
+    "tasks\\__init__.py": {
+      "python_path": "tasks\\__init__.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "Task management system"
+    },
+    "tasks\\base_task.py": {
+      "python_path": "tasks\\base_task.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "tasks/base_task.py"
+    },
+    "tasks\\page_poster_task.py": {
+      "python_path": "tasks\\page_poster_task.py",
+      "node_path": "src\\tasks\\pagePoster.js",
+      "category": "other",
+      "status": "migrated",
+      "priority": "low",
+      "description": "tasks/page_poster_task.py"
+    },
+    "tests\\__init__.py": {
+      "python_path": "tests\\__init__.py",
+      "node_path": null,
+      "category": "tests",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "Test package initialization"
+    },
+    "tests\\test_architecture_improvements.py": {
+      "python_path": "tests\\test_architecture_improvements.py",
+      "node_path": null,
+      "category": "tests",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "tests/test_architecture_improvements.py"
+    },
+    "tests\\test_browser_launch.py": {
+      "python_path": "tests\\test_browser_launch.py",
+      "node_path": null,
+      "category": "tests",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "No description available"
+    },
+    "tests\\test_browser_launch_verification.py": {
+      "python_path": "tests\\test_browser_launch_verification.py",
+      "node_path": null,
+      "category": "tests",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "No description available"
+    },
+    "tests\\test_code_quality_improvements.py": {
+      "python_path": "tests\\test_code_quality_improvements.py",
+      "node_path": null,
+      "category": "tests",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "No description available"
+    },
+    "tests\\test_integration_account.py": {
+      "python_path": "tests\\test_integration_account.py",
+      "node_path": null,
+      "category": "tests",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "tests/test_integration_account.py"
+    },
+    "tests\\test_performance_optimizations.py": {
+      "python_path": "tests\\test_performance_optimizations.py",
+      "node_path": null,
+      "category": "tests",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "No description available"
+    },
+    "tests\\test_phase5_feature_enhancements.py": {
+      "python_path": "tests\\test_phase5_feature_enhancements.py",
+      "node_path": null,
+      "category": "tests",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "tests/test_phase5_feature_enhancements.py"
+    },
+    "tests\\test_proxy_config_bug.py": {
+      "python_path": "tests\\test_proxy_config_bug.py",
+      "node_path": null,
+      "category": "tests",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "No description available"
+    },
+    "tests\\test_qthread_lifecycle.py": {
+      "python_path": "tests\\test_qthread_lifecycle.py",
+      "node_path": null,
+      "category": "tests",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "No description available"
+    },
+    "tests\\test_validators.py": {
+      "python_path": "tests\\test_validators.py",
+      "node_path": null,
+      "category": "tests",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "tests/test_validators.py"
+    },
+    "ui\\__init__.py": {
+      "python_path": "ui\\__init__.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "UI package initialization"
+    },
+    "ui\\admin_manager_dialog.py": {
+      "python_path": "ui\\admin_manager_dialog.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "ui/admin_manager_dialog.py"
+    },
+    "ui\\frozen_table.py": {
+      "python_path": "ui\\frozen_table.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "ui/frozen_table.py"
+    },
+    "ui\\helpers.py": {
+      "python_path": "ui\\helpers.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "Reusable UI helper functions to eliminate code duplication"
+    },
+    "ui\\main_widget.py": {
+      "python_path": "ui\\main_widget.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "Central widget with all UI components"
+    },
+    "ui\\main_window.py": {
+      "python_path": "ui\\main_window.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "high",
+      "description": "Main application window with menus, toolbar, and data management"
+    },
+    "ui\\page_merge_dialog.py": {
+      "python_path": "ui\\page_merge_dialog.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "ui/page_merge_dialog.py"
+    },
+    "ui\\schedule_formatters.py": {
+      "python_path": "ui\\schedule_formatters.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "ui/schedule_formatters.py"
+    },
+    "ui\\splash_handler.py": {
+      "python_path": "ui\\splash_handler.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "ui/splash_handler.py"
+    },
+    "ui\\table_builder.py": {
+      "python_path": "ui\\table_builder.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "ui/table_builder.py"
+    },
+    "ui\\table_populator.py": {
+      "python_path": "ui\\table_populator.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "ui/table_populator.py"
+    },
+    "utils\\__init__.py": {
+      "python_path": "utils\\__init__.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "Utils package initialization"
+    },
+    "utils\\app_initializer.py": {
+      "python_path": "utils\\app_initializer.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "utils/app_initializer.py"
+    },
+    "utils\\auto_login_validator.py": {
+      "python_path": "utils\\auto_login_validator.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "utils/auto_login_validator.py"
+    },
+    "utils\\backup_manager.py": {
+      "python_path": "utils\\backup_manager.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "utils/backup_manager.py"
+    },
+    "utils\\browser_integration.py": {
+      "python_path": "utils\\browser_integration.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "utils/browser_integration.py"
+    },
+    "utils\\column_layout_manager.py": {
+      "python_path": "utils\\column_layout_manager.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "utils/column_layout_manager.py"
+    },
+    "utils\\config.py": {
+      "python_path": "utils\\config.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "Unified import point for all config modules (backward compatibility)"
+    },
+    "utils\\config_columns.py": {
+      "python_path": "utils\\config_columns.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "utils/config_columns.py"
+    },
+    "utils\\config_manager.py": {
+      "python_path": "utils\\config_manager.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "utils/config_manager.py"
+    },
+    "utils\\config_settings.py": {
+      "python_path": "utils\\config_settings.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "utils/config_settings.py"
+    },
+    "utils\\config_styles.py": {
+      "python_path": "utils\\config_styles.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "utils/config_styles.py"
+    },
+    "utils\\constants.py": {
+      "python_path": "utils\\constants.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "utils/constants.py"
+    },
+    "utils\\error_manager.py": {
+      "python_path": "utils\\error_manager.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "utils/error_manager.py"
+    },
+    "utils\\exceptions.py": {
+      "python_path": "utils\\exceptions.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "utils/exceptions.py"
+    },
+    "utils\\export_manager.py": {
+      "python_path": "utils\\export_manager.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "utils/export_manager.py"
+    },
+    "utils\\facebook_token_extractor.py": {
+      "python_path": "utils\\facebook_token_extractor.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "utils/facebook_token_extractor.py"
+    },
+    "utils\\input_validators.py": {
+      "python_path": "utils\\input_validators.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "utils/input_validators.py"
+    },
+    "utils\\key_manager.py": {
+      "python_path": "utils\\key_manager.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "utils/key_manager.py"
+    },
+    "utils\\metrics_collector.py": {
+      "python_path": "utils\\metrics_collector.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "utils/metrics_collector.py"
+    },
+    "utils\\metrics_logger.py": {
+      "python_path": "utils\\metrics_logger.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "utils/metrics_logger.py"
+    },
+    "utils\\migrate_encrypt_credentials.py": {
+      "python_path": "utils\\migrate_encrypt_credentials.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "utils/migrate_encrypt_credentials.py"
+    },
+    "utils\\migrate_remove_profile_id_unique.py": {
+      "python_path": "utils\\migrate_remove_profile_id_unique.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "!/usr/bin/env python3"
+    },
+    "utils\\migrate_uid_primary.py": {
+      "python_path": "utils\\migrate_uid_primary.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "!/usr/bin/env python3"
+    },
+    "utils\\resource_helper.py": {
+      "python_path": "utils\\resource_helper.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "if getattr(sys, \"frozen\", False):          # running as PyInstaller EXE"
+    },
+    "utils\\result.py": {
+      "python_path": "utils\\result.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "Type-safe Result object to replace inconsistent tuple returns"
+    },
+    "utils\\retry_helpers.py": {
+      "python_path": "utils\\retry_helpers.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "utils/retry_helpers.py"
+    },
+    "utils\\secure_data_manager.py": {
+      "python_path": "utils\\secure_data_manager.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "utils/secure_data_manager.py"
+    },
+    "utils\\task_log_manager.py": {
+      "python_path": "utils\\task_log_manager.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "utils/task_log_manager.py"
+    },
+    "utils\\validators.py": {
+      "python_path": "utils\\validators.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "utils/validators.py"
+    },
+    "workers\\__init__.py": {
+      "python_path": "workers\\__init__.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "workers/__init__.py"
+    },
+    "workers\\base_worker.py": {
+      "python_path": "workers\\base_worker.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "workers/base_worker.py"
+    },
+    "workers\\browser_open_worker.py": {
+      "python_path": "workers\\browser_open_worker.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "workers/browser_open_worker.py"
+    },
+    "workers\\bulk_operation_worker.py": {
+      "python_path": "workers\\bulk_operation_worker.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "workers/bulk_operation_worker.py"
+    },
+    "workers\\page_api_extractor_worker.py": {
+      "python_path": "workers\\page_api_extractor_worker.py",
+      "node_path": null,
+      "category": "other",
+      "status": "not_migrated",
+      "priority": "low",
+      "description": "workers/page_api_extractor_worker.py"
+    }
+  }
+}

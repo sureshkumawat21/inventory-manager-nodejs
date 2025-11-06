@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory Manager</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="split-view.css">
+</head>
+<body>
+    <!-- Loading Indicator -->
+    <div id="loading-indicator" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(0,0,0,0.8); color: white; padding: 20px; border-radius: 5px; z-index: 10000;">
+        Loading...
+    </div>
+
+    <!-- Header -->
+    <header class="app-header" style="background: red; color: white; padding: 20px;">
+        <div class="header-content">
+            <h1>🔥 DEBUG: Inventory Manager - NEW VERSION</h1>
+            <div class="header-stats">
+                <span id="accounts-count">Accounts: 0</span>
+                <span id="pages-count">Pages: 0</span>
+                <span id="status-text">Ready</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Toolbar -->
+    <div class="toolbar">
+        <div class="toolbar-group">
+            <button id="add-account-btn" class="btn btn-success">➕ Account</button>
+            <button id="add-page-btn" class="btn btn-primary">➕ Page</button>
+            <button id="extract-pages-btn" class="btn btn-primary" title="Extract pages from selected account">🔍 Extract Pages</button>
+            <button id="edit-btn" class="btn btn-warning">✏️ Edit</button>
+            <button id="delete-btn" class="btn btn-danger">🗑️ Delete</button>
+        </div>
+        
+        <div class="toolbar-group">
+            <button id="refresh-btn" class="btn btn-info">🔄 Refresh</button>
+            <button id="run-task-btn" class="btn btn-success">🚀 Run Task</button>
+        </div>
+        
+        <div class="toolbar-group">
+            <input type="text" id="search-input" placeholder="🔍 Search..." class="search-input">
+        </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="tab-nav">
+        <button class="tab-btn active" data-tab="accounts">👤 Accounts</button>
+        <button class="tab-btn" data-tab="pages">📄 Pages</button>
+        <button class="tab-btn" data-tab="media">🎬 Media Manager</button>
+        <button class="tab-btn" data-tab="scheduler">📅 Scheduler</button>
+        <button class="tab-btn" data-tab="logs">📋 Logs</button>
+        <button class="tab-btn" data-tab="settings">⚙️ Settings</button>
+    </nav>
+
+    <!-- View Toggle -->
+    <div class="view-toggle">
+        <label>
+            <input type="checkbox" id="split-view-toggle"> Split View (Accounts + Pages)
+        </label>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Unified View (Default) -->
+        <div id="unified-view" class="view-container">
+            <div class="table-container">
+                <table class="data-table" id="unified-table">
+                    <thead>
+                        <tr>
+                            <th><input type="checkbox" id="select-all-unified"></th>
+                            <th>Status</th>
+                            <th>Profile ID</th>
+                            <th>Name</th>
+                            <th>UID</th>
+                            <th>Category</th>
+                            <th>Proxy</th>
+                            <th>Last Interaction</th>
+                            <th>Note</th>
+                        </tr>
+                    </thead>
+                    <tbody id="unified-tbody">
+                        <!-- Unified data will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Split View -->
+        <div id="split-view" class="view-container split-layout" style="display: none;">
+            <div class="split-panel accounts-panel">
+                <h3>👤 Accounts</h3>
+                <div class="table-container">
+                    <table class="data-table" id="accounts-split-table">
+                        <thead>
+                            <tr>
+                                <th><input type="checkbox" id="select-all-accounts-split"></th>
+                                <th>Status</th>
+                                <th>Profile ID</th>
+                                <th>Name</th>
+                                <th>UID</th>
+                                <th>Category</th>
+                                <th>Proxy</th>
+                                <th>Note</th>
+                            </tr>
+                        </thead>
+                        <tbody id="accounts-tbody">
+                            <!-- Accounts will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="split-panel pages-panel">
+                <h3>📄 Pages</h3>
+                <div class="table-container">
+                    <table class="data-table" id="pages-split-table">
+                        <thead>
+                            <tr>
+                                <th><input type="checkbox" id="select-all-pages-split"></th>
+                                <th>Status</th>
+                                <th>Name</th>
+                                <th>UID</th>
+                                <th>Admin</th>
+                                <th>Category</th>
+                                <th>Followers</th>
+                                <th>Note</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pages-tbody">
+                            <!-- Pages will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <!-- Accounts Tab -->
+        <div class="tab-content active" id="accounts-tab">
+            <div class="tab-header">
+                <h2>👤 Facebook Accounts</h2>
+                <div class="tab-actions">
+                    <button class="btn btn-primary" onclick="app.showModal('add-account-modal')">
+                        ➕ Add Account
+                    </button>
+                </div>
+            </div>
+            <div class="table-container">
+                <table class="data-table" id="accounts-table">
+                    <thead>
+                        <tr>
+                            <th><input type="checkbox" id="select-all-accounts"></th>
+                            <th>Account Name</th>
+                            <th>UID</th>
+                            <th>Category</th>
+                            <th>Status</th>
+                            <th>Last Login</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="accounts-table-body">
+                        <!-- Accounts will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Pages Tab -->
+        <div class="tab-content" id="pages-tab">
+            <div class="tab-header">
+                <h2>📄 Facebook Pages</h2>
+                <div class="tab-actions">
+                    <button class="btn btn-primary" onclick="app.showModal('add-page-modal')">
+                        ➕ Add Page
+                    </button>
+                </div>
+            </div>
+            <div class="table-container">
+                <table class="data-table" id="pages-table">
+                    <thead>
+                        <tr>
+                            <th><input type="checkbox" id="select-all-pages"></th>
+                            <th>Page Name</th>
+                            <th>UID</th>
+                            <th>Category</th>
+                            <th>Linked Account</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="pages-table-body">
+                        <!-- Pages will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Media Manager Tab -->
+        <div class="tab-content" id="media-tab">
+            <div class="tab-header">
+                <h2>🎬 Media Manager</h2>
+                <div class="tab-actions">
+                    <button class="btn btn-primary" onclick="app.selectMediaFiles()">
+                        📁 Upload Media
+                    </button>
+                    <button class="btn btn-secondary" onclick="app.refreshMediaLibrary()">
+                        🔄 Refresh
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Media Filters -->
+            <div class="media-filters">
+                <div class="filter-group">
+                    <label>Filter by Status:</label>
+                    <select id="media-status-filter" onchange="app.filterMediaLibrary()">
+                        <option value="">All</option>
+                        <option value="ready">Ready</option>
+                        <option value="processing">Processing</option>
+                        <option value="failed">Failed</option>
+                        <option value="posted">Posted</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Filter by Type:</label>
+                    <select id="media-type-filter" onchange="app.filterMediaLibrary()">
+                        <option value="">All</option>
+                        <option value="image">Images</option>
+                        <option value="video">Videos</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Search:</label>
+                    <input type="text" id="media-search" placeholder="Search by filename..." 
+                           oninput="app.filterMediaLibrary()">
+                </div>
+            </div>
+
+            <!-- Media Upload Drop Zone -->
+            <div class="media-drop-zone" id="media-drop-zone">
+                <div class="drop-zone-content">
+                    <div class="drop-zone-icon">📁</div>
+                    <h3>Drop media files here or click to browse</h3>
+                    <p>Supports: Images (JPG, PNG, GIF), Videos (MP4, AVI, MOV), Max 4GB</p>
+                    <button class="btn btn-primary" onclick="app.selectMediaFiles()">
+                        Choose Files
+                    </button>
+                </div>
+            </div>
+
+            <!-- Media Grid -->
+            <div class="media-grid" id="media-grid">
+                <!-- Media items will be populated here -->
+            </div>
+
+            <!-- Media Upload Progress -->
+            <div class="upload-progress" id="upload-progress" style="display: none;">
+                <div class="progress-header">
+                    <h3>📤 Uploading Media</h3>
+                    <button class="btn btn-small" onclick="app.hideUploadProgress()">✕</button>
+                </div>
+                <div class="progress-list" id="progress-list">
+                    <!-- Upload progress items will be added here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Scheduler Tab -->
+        <div class="tab-content" id="scheduler-tab">
+            <div class="tab-header">
+                <h2>📅 Post Scheduler</h2>
+                <div class="tab-actions">
+                    <button class="btn btn-primary" onclick="app.showModal('schedule-post-modal')">
+                        ➕ Schedule Post
+                    </button>
+                </div>
+            </div>
+            <div class="scheduler-content">
+                <div class="scheduled-posts" id="scheduled-posts">
+                    <!-- Scheduled posts will be populated here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Logs Tab -->
+        <div class="tab-content" id="logs-tab">
+            <div class="tab-header">
+                <h2>📋 System Logs</h2>
+                <div class="tab-actions">
+                    <button class="btn btn-secondary" onclick="app.clearLogs()">
+                        🗑️ Clear Logs
+                    </button>
+                    <button class="btn btn-secondary" onclick="app.refreshLogs()">
+                        🔄 Refresh
+                    </button>
+                </div>
+            </div>
+            <div class="logs-container">
+                <div class="logs-content" id="logs-content">
+                    <!-- Logs will be populated here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Tab -->
+        <div class="tab-content" id="settings-tab">
+            <div class="tab-header">
+                <h2>⚙️ Settings</h2>
+            </div>
+            <div class="settings-container">
+                <!-- Application Settings -->
+                <div class="settings-section">
+                    <h3>📱 Application</h3>
+                    <div class="settings-grid">
+                        <div class="setting-item">
+                            <label>App Version</label>
+                            <span id="app-version">1.1.0</span>
+                        </div>
+                        <div class="setting-item">
+                            <label>Auto-start with Windows</label>
+                            <input type="checkbox" id="auto-start-checkbox">
+                        </div>
+                        <div class="setting-item">
+                            <label>Check for updates automatically</label>
+                            <input type="checkbox" id="auto-update-checkbox" checked>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Update Settings -->
+                <div class="settings-section">
+                    <h3>🔄 Updates</h3>
+                    <div class="settings-grid">
+                        <div class="setting-item">
+                            <label>Current Version</label>
+                            <span id="current-version">1.1.0</span>
+                        </div>
+                        <div class="setting-item">
+                            <label>Update Status</label>
+                            <span id="update-status">Up to date</span>
+                        </div>
+                        <div class="setting-item">
+                            <label>Last Check</label>
+                            <span id="last-update-check">Never</span>
+                        </div>
+                        <div class="setting-item">
+                            <button class="btn btn-primary" onclick="app.checkForUpdates()">
+                                🔍 Check for Updates
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- License Settings -->
+                <div class="settings-section">
+                    <h3>🔐 License</h3>
+                    <div class="settings-grid">
+                        <div class="setting-item">
+                            <label>License Status</label>
+                            <span id="license-status" class="status-active">Active</span>
+                        </div>
+                        <div class="setting-item">
+                            <label>Offline Mode</label>
+                            <span id="offline-status">Online</span>
+                        </div>
+                        <div class="setting-item">
+                            <label>Grace Period</label>
+                            <span id="grace-period">7 days remaining</span>
+                        </div>
+                        <div class="setting-item">
+                            <button class="btn btn-warning" onclick="app.deactivateDevice()">
+                                🚫 Deactivate Device
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CAPTCHA Settings -->
+                <div class="settings-section">
+                    <h3>🔐 CAPTCHA Solving</h3>
+                    <div class="settings-grid">
+                        <div class="setting-item">
+                            <label>Enable CAPTCHA Solving</label>
+                            <input type="checkbox" id="captcha-enabled" checked>
+                        </div>
+                        <div class="setting-item">
+                            <label>Service Provider</label>
+                            <select id="captcha-provider">
+                                <option value="2captcha">2Captcha</option>
+                                <option value="omocaptcha">Omocaptcha</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label>API Key</label>
+                            <input type="password" id="captcha-api-key" placeholder="Enter your API key">
+                        </div>
+                        <div class="setting-item">
+                            <label>Timeout (seconds)</label>
+                            <input type="number" id="captcha-timeout" value="120" min="60" max="300">
+                        </div>
+                        <div class="setting-item">
+                            <button class="btn btn-primary" onclick="app.saveCaptchaSettings()">
+                                💾 Save CAPTCHA Settings
+                            </button>
+                        </div>
+                        <div class="setting-item">
+                            <button class="btn btn-info" onclick="app.testCaptchaConnection()">
+                                🔍 Test Connection
+                            </button>
+                        </div>
+                        <div class="setting-item" style="grid-column: 1 / -1;">
+                            <div id="captcha-status-message" class="status-message"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ✅ NEW: Anti-Detection Settings -->
+                <div class="settings-section">
+                    <h3>🛡️ Advanced Anti-Detection</h3>
+                    <p style="color: #666; margin-bottom: 15px;">
+                        Configure protection layers to avoid detection by Facebook's anti-bot systems.
+                        All layers are enabled by default for maximum protection.
+                    </p>
+                    <div class="settings-grid">
+                        <div class="setting-item">
+                            <label>
+                                <input type="checkbox" id="antidetect-canvas" checked>
+                                Canvas Fingerprinting
+                            </label>
+                            <small style="color: #888;">Adds random noise to canvas rendering</small>
+                        </div>
+                        <div class="setting-item">
+                            <label>
+                                <input type="checkbox" id="antidetect-webgl" checked>
+                                WebGL Fingerprinting
+                            </label>
+                            <small style="color: #888;">Spoofs GPU vendor and renderer</small>
+                        </div>
+                        <div class="setting-item">
+                            <label>
+                                <input type="checkbox" id="antidetect-audio" checked>
+                                Audio Fingerprinting
+                            </label>
+                            <small style="color: #888;">Adds variations to audio context</small>
+                        </div>
+                        <div class="setting-item">
+                            <label>
+                                <input type="checkbox" id="antidetect-screen" checked>
+                                Screen Resolution
+                            </label>
+                            <small style="color: #888;">Randomizes screen resolution</small>
+                        </div>
+                        <div class="setting-item">
+                            <label>
+                                <input type="checkbox" id="antidetect-webrtc" checked>
+                                WebRTC Protection
+                            </label>
+                            <small style="color: #888;">Blocks WebRTC to prevent IP leaks</small>
+                        </div>
+                        <div class="setting-item">
+                            <label>
+                                <input type="checkbox" id="antidetect-timezone" checked>
+                                Timezone Spoofing
+                            </label>
+                            <small style="color: #888;">Matches timezone to proxy location</small>
+                        </div>
+                        <div class="setting-item">
+                            <label>
+                                <input type="checkbox" id="antidetect-language" checked>
+                                Language Spoofing
+                            </label>
+                            <small style="color: #888;">Matches language to proxy location</small>
+                        </div>
+                        <div class="setting-item" style="grid-column: 1 / -1;">
+                            <label>Custom Browser Executable (Optional)</label>
+                            <input type="text" id="antidetect-browser-path" placeholder="e.g., Chrome_v123/chrome.exe">
+                            <small style="color: #888;">Leave empty to use default Playwright browser</small>
+                        </div>
+                        <div class="setting-item">
+                            <button class="btn btn-primary" onclick="app.saveAntiDetectionSettings()">
+                                💾 Save Settings
+                            </button>
+                        </div>
+                        <div class="setting-item">
+                            <button class="btn btn-info" id="antidetect-test-btn" onclick="app.testAntiDetectionFeatures()">
+                                🧪 Test Protections
+                            </button>
+                        </div>
+                        <div class="setting-item" style="grid-column: 1 / -1;">
+                            <div id="antidetect-status-message" class="status-message"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Support Settings -->
+                <div class="settings-section">
+                    <h3>🛠️ Support</h3>
+                    <div class="settings-grid">
+                        <div class="setting-item">
+                            <label>Log Level</label>
+                            <select id="log-level-select">
+                                <option value="info">Info</option>
+                                <option value="warn">Warning</option>
+                                <option value="error">Error</option>
+                                <option value="debug">Debug</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <button class="btn btn-secondary" onclick="app.copyLastError()">
+                                📋 Copy Last Error
+                            </button>
+                        </div>
+                        <div class="setting-item">
+                            <button class="btn btn-secondary" onclick="app.exportSupportBundle()">
+                                📦 Export Support Bundle
+                            </button>
+                        </div>
+                        <div class="setting-item">
+                            <button class="btn btn-info" onclick="app.openLogsFolder()">
+                                📁 Open Logs Folder
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Advanced Settings -->
+                <div class="settings-section">
+                    <h3>🔧 Advanced</h3>
+                    <div class="settings-grid">
+                        <div class="setting-item">
+                            <label>Database Path</label>
+                            <span id="database-path" class="path-text">Loading...</span>
+                        </div>
+                        <div class="setting-item">
+                            <label>Media Directory</label>
+                            <span id="media-directory" class="path-text">Loading...</span>
+                        </div>
+                        <div class="setting-item">
+                            <button class="btn btn-warning" onclick="app.resetSettings()">
+                                🔄 Reset Settings
+                            </button>
+                        </div>
+                        <div class="setting-item">
+                            <button class="btn btn-danger" onclick="app.clearAllData()">
+                                🗑️ Clear All Data
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Status Bar -->
+    <footer class="status-bar">
+        <div class="status-left">
+            <span id="selection-count">Selected: 0</span>
+        </div>
+        <div class="status-right">
+            <span id="last-updated">Last updated: Never</span>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    
+    <!-- Add Account Modal -->
+    <div id="add-account-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>➕ Add Account</h2>
+                <span class="close" data-modal="add-account-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="add-account-form">
+                    <div class="form-group">
+                        <label for="account-profile-id">Profile ID:</label>
+                        <input type="text" id="account-profile-id" name="profile_id">
+                    </div>
+                    <div class="form-group">
+                        <label for="account-name">Account Name:</label>
+                        <input type="text" id="account-name" name="account_name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="account-uid">UID:</label>
+                        <input type="text" id="account-uid" name="uid" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="account-password">Password:</label>
+                        <input type="text" id="account-password" name="password">
+                    </div>
+                    <div class="form-group">
+                        <label for="account-2fa">2FA Secret:</label>
+                        <input type="text" id="account-2fa" name="two_fa_secret">
+                    </div>
+                    <div class="form-group">
+                        <label for="account-category">Category:</label>
+                        <input type="text" id="account-category" name="account_category">
+                    </div>
+                    <div class="form-group">
+                        <label for="account-proxy">Proxy:</label>
+                        <input type="text" id="account-proxy" name="proxy" placeholder="protocol://username:password@host:port">
+                    </div>
+                    <div class="form-group">
+                        <label for="account-note">Note:</label>
+                        <textarea id="account-note" name="note" rows="3"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-modal="add-account-modal">Cancel</button>
+                <button type="submit" form="add-account-form" class="btn btn-success">Add Account</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Page Modal -->
+    <div id="add-page-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>➕ Add Page</h2>
+                <span class="close" data-modal="add-page-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="add-page-form">
+                    <div class="form-group">
+                        <label for="page-name">Page Name:</label>
+                        <input type="text" id="page-name" name="page_name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="page-uid">Page ID/UID:</label>
+                        <input type="text" id="page-uid" name="uid_page_id">
+                    </div>
+                    <div class="form-group">
+                        <label for="page-category">Category:</label>
+                        <input type="text" id="page-category" name="category">
+                    </div>
+                    <div class="form-group">
+                        <label for="page-admin">Admin Account:</label>
+                        <select id="page-admin" name="linked_account_id" required>
+                            <option value="">Select Admin Account...</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="page-note">Note:</label>
+                        <textarea id="page-note" name="note" rows="3"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-modal="add-page-modal">Cancel</button>
+                <button type="submit" form="add-page-form" class="btn btn-primary">Add Page</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Task Dialog Modal -->
+    <div id="task-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🚀 Run Task</h2>
+                <span class="close" data-modal="task-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="task-form">
+                    <div class="form-group">
+                        <label for="task-type">Task Type:</label>
+                        <select id="task-type" name="task_type" required>
+                            <option value="">Select Task...</option>
+                            <option value="login">Login Test</option>
+                            <option value="post">Post to Page</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="task-account">Account:</label>
+                        <select id="task-account" name="account_id" required>
+                            <option value="">Select Account...</option>
+                        </select>
+                    </div>
+                    <div id="post-task-fields" style="display: none;">
+                        <div class="form-group">
+                            <label for="task-page-url">Page URL:</label>
+                            <input type="url" id="task-page-url" name="page_url" placeholder="https://facebook.com/yourpage">
+                        </div>
+                        <div class="form-group">
+                            <label for="task-post-text">Post Text:</label>
+                            <textarea id="task-post-text" name="post_text" rows="4" placeholder="Enter your post content..."></textarea>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-modal="task-modal">Cancel</button>
+                <button type="submit" form="task-form" class="btn btn-success">Run Task</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Extraction Progress Modal -->
+    <div id="page-extraction-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🔍 Extracting Pages</h2>
+                <span class="close" data-modal="page-extraction-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="extraction-status">
+                    <div class="extraction-info">
+                        <p><strong>Account:</strong> <span id="extraction-account-name">-</span></p>
+                        <p><strong>Status:</strong> <span id="extraction-status">Initializing...</span></p>
+                        <p><strong>Pages Found:</strong> <span id="extraction-pages-count">0</span></p>
+                    </div>
+
+                    <div class="extraction-progress">
+                        <div class="progress-bar">
+                            <div id="extraction-progress-fill" class="progress-fill" style="width: 0%"></div>
+                        </div>
+                        <p class="progress-text" id="extraction-progress-text">Starting extraction...</p>
+                    </div>
+
+                    <div class="extraction-log">
+                        <h4>📋 Activity Log:</h4>
+                        <div id="extraction-log-content" class="log-content">
+                            <!-- Log entries will be added here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="extraction-close-btn" class="btn btn-secondary" data-modal="page-extraction-modal" disabled>Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Media Preview Modal -->
+    <div class="modal" id="media-preview-modal">
+        <div class="modal-content media-modal">
+            <div class="modal-header">
+                <h2 id="media-preview-title">📷 Media Preview</h2>
+                <button class="modal-close" onclick="app.hideModal('media-preview-modal')">&times;</button>
+            </div>
+            <div class="media-preview-container">
+                <div class="media-preview" id="media-preview">
+                    <!-- Media preview will be loaded here -->
+                </div>
+                <div class="media-info" id="media-info">
+                    <!-- Media information will be displayed here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Post Composer Modal -->
+    <div class="modal" id="post-composer-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>✍️ Create Post</h2>
+                <button class="modal-close" onclick="app.hideModal('post-composer-modal')">&times;</button>
+            </div>
+            <form id="post-composer-form" onsubmit="app.handleCreatePost(event)">
+                <div class="form-group">
+                    <label for="post-account">Account *</label>
+                    <select id="post-account" name="account_id" required onchange="app.updatePageOptions()">
+                        <option value="">Select Account</option>
+                        <!-- Options will be populated dynamically -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="post-page">Page *</label>
+                    <select id="post-page" name="page_id" required>
+                        <option value="">Select Page</option>
+                        <!-- Options will be populated dynamically -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="post-caption">Caption</label>
+                    <textarea id="post-caption" name="caption" rows="4" 
+                              placeholder="Write your post caption here..." 
+                              oninput="app.updateCharacterCount()"></textarea>
+                    <div class="character-count">
+                        <span id="caption-count">0</span>/2200 characters
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Selected Media</label>
+                    <div class="selected-media" id="selected-media">
+                        <!-- Selected media will be displayed here -->
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="post-type">Post Type</label>
+                    <div class="radio-group">
+                        <label class="radio-label">
+                            <input type="radio" name="post_type" value="immediate" checked onchange="app.toggleScheduleGroup()">
+                            🚀 Post Now
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="post_type" value="scheduled" onchange="app.toggleScheduleGroup()">
+                            🕒 Schedule Post
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group" id="schedule-group" style="display: none;">
+                    <label for="scheduled-time">Scheduled Time</label>
+                    <input type="datetime-local" id="scheduled-time" name="scheduled_time">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="app.hideModal('post-composer-modal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">
+                        <span id="post-submit-text">🚀 Post Now</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Schedule Post Modal -->
+    <div class="modal" id="schedule-post-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📅 Schedule Post</h2>
+                <button class="modal-close" onclick="app.hideModal('schedule-post-modal')">&times;</button>
+            </div>
+            <form id="schedule-post-form" onsubmit="app.handleSchedulePost(event)">
+                <div class="form-group">
+                    <label for="schedule-account">Account *</label>
+                    <select id="schedule-account" name="account_id" required>
+                        <option value="">Select Account</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="schedule-page">Page *</label>
+                    <select id="schedule-page" name="page_id" required>
+                        <option value="">Select Page</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="schedule-text">Post Text</label>
+                    <textarea id="schedule-text" name="post_text" rows="4" 
+                              placeholder="Enter your post content..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="schedule-datetime">Scheduled Time *</label>
+                    <input type="datetime-local" id="schedule-datetime" name="scheduled_time" required>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="app.hideModal('schedule-post-modal')">Cancel</button>
+                    <button type="submit" class="btn btn-primary">📅 Schedule Post</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Update Available Modal -->
+    <div class="modal" id="update-available-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🔄 Update Available</h2>
+                <button class="modal-close" onclick="app.hideModal('update-available-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="update-info">
+                    <h3 id="update-version">Version 1.2.0 Available</h3>
+                    <p id="update-description">A new version of Inventory Manager Pro is available.</p>
+                    
+                    <div class="update-details">
+                        <h4>What's New:</h4>
+                        <ul id="update-changelog">
+                            <!-- Changelog items will be populated here -->
+                        </ul>
+                    </div>
+                    
+                    <div class="update-progress" id="update-progress" style="display: none;">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="update-progress-fill"></div>
+                        </div>
+                        <div class="progress-text">
+                            <span id="update-progress-text">Downloading...</span>
+                            <span id="update-progress-percent">0%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="app.hideModal('update-available-modal')">
+                    Later
+                </button>
+                <button type="button" class="btn btn-primary" onclick="app.downloadUpdate()" id="download-update-btn">
+                    📥 Download Update
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- What's New Modal -->
+    <div class="modal" id="whats-new-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🎉 What's New</h2>
+                <button class="modal-close" onclick="app.hideModal('whats-new-modal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="whats-new-content">
+                    <h3 id="whats-new-version">Welcome to Inventory Manager Pro v1.1.0!</h3>
+                    <p>Thank you for updating! Here's what's new in this version:</p>
+                    
+                    <div class="changelog-section">
+                        <h4>✨ New Features:</h4>
+                        <ul id="whats-new-features">
+                            <!-- New features will be populated here -->
+                        </ul>
+                    </div>
+                    
+                    <div class="changelog-section">
+                        <h4>🔧 Improvements:</h4>
+                        <ul id="whats-new-improvements">
+                            <!-- Improvements will be populated here -->
+                        </ul>
+                    </div>
+                    
+                    <div class="changelog-section">
+                        <h4>🐛 Bug Fixes:</h4>
+                        <ul id="whats-new-fixes">
+                            <!-- Bug fixes will be populated here -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" onclick="app.hideModal('whats-new-modal')">
+                    🚀 Get Started
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Update Status Notification -->
+    <div class="notification" id="update-notification" style="display: none;">
+        <div class="notification-content">
+            <div class="notification-icon" id="update-notification-icon">🔄</div>
+            <div class="notification-text">
+                <div class="notification-title" id="update-notification-title">Checking for updates...</div>
+                <div class="notification-message" id="update-notification-message">Please wait...</div>
+            </div>
+            <button class="notification-close" onclick="app.hideUpdateNotification()">&times;</button>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay" style="display: none;">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <p id="loading-text">Loading...</p>
+        </div>
+    </div>
+
+    <!-- ✅ NEW: Error Notification System -->
+    <div id="error-notifications" class="error-notifications"></div>
+
+    <!-- ✅ NEW: Global Error Modal -->
+    <div id="global-error-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>⚠️ Application Error</h3>
+                <span class="close" data-modal="global-error-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p id="global-error-message">An unexpected error occurred.</p>
+                <details id="global-error-details" style="margin-top: 10px;">
+                    <summary>Technical Details</summary>
+                    <pre id="global-error-stack" style="background: #f5f5f5; padding: 10px; border-radius: 4px; font-size: 12px; overflow: auto; max-height: 200px;"></pre>
+                </details>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" onclick="location.reload()">🔄 Reload Application</button>
+                <button class="btn btn-secondary" data-modal="global-error-modal">Continue</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden file input for media selection -->
+    <input type="file" id="media-file-input" multiple accept="image/*,video/*" style="display: none;" onchange="app.handleFileSelection(event)">
+
+    <!-- UIManager will be loaded via app.js -->
+    <script>
+        console.log('🚀 Starting to load JavaScript files...');
+    </script>
+    <script src="event-listeners.js"></script>
+    <script>
+        console.log('✅ Event listeners loaded');
+    </script>
+    <script src="app.js"></script>
+    <script>
+        console.log('✅ App loaded');
+        console.log('🔍 Checking if window.app exists:', typeof window.app);
+    </script>
+</body>
+</html>
