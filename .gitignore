@@ -33,6 +33,7 @@ yarn-error.log*
 
 # Browser profiles
 browser_profiles/
+Chrome_v123/
 
 # Backups
 backups/
